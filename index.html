@@ -18,7 +18,7 @@
 			<form class="sender" id="textForm">
 				<div class="field-row">
 					<label for="toNumber">To</label>
-					<input id="toNumber" name="toNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 010 1234" required>
+					<input id="toNumber" name="toNumber" type="tel" inputmode="tel" autocomplete="tel" value="+15550101234" placeholder="+1 555 010 1234" required>
 				</div>
 
 				<div class="field-stack">
@@ -51,6 +51,72 @@
 					</div>
 				</div>
 			</form>
+
+			<section class="samples" aria-labelledby="samples-title">
+				<div class="samples-header">
+					<div>
+						<p class="eyebrow">Test samples</p>
+						<h2 id="samples-title">Copy, paste, or load a sample</h2>
+					</div>
+				</div>
+
+				<div class="sample-list">
+					<article class="sample-item">
+						<div class="sample-top">
+							<h3>Hyperlink</h3>
+							<div class="sample-actions">
+								<button class="text-button copy-sample-button" type="button">Copy</button>
+								<button class="text-button sample-button" type="button">Use sample</button>
+							</div>
+						</div>
+						<pre class="sample-code">&lt;p&gt;Your invoice is ready: &lt;a href="https://example.com/invoices/INV-1042"&gt;View invoice&lt;/a&gt;&lt;/p&gt;</pre>
+					</article>
+
+					<article class="sample-item">
+						<div class="sample-top">
+							<h3>Phone Link</h3>
+							<div class="sample-actions">
+								<button class="text-button copy-sample-button" type="button">Copy</button>
+								<button class="text-button sample-button" type="button">Use sample</button>
+							</div>
+						</div>
+						<pre class="sample-code">&lt;p&gt;Questions? &lt;a href="tel:+15550101234"&gt;Call support&lt;/a&gt; before 5 PM.&lt;/p&gt;</pre>
+					</article>
+
+					<article class="sample-item">
+						<div class="sample-top">
+							<h3>Email Link</h3>
+							<div class="sample-actions">
+								<button class="text-button copy-sample-button" type="button">Copy</button>
+								<button class="text-button sample-button" type="button">Use sample</button>
+							</div>
+						</div>
+						<pre class="sample-code">&lt;p&gt;Send documents to &lt;a href="mailto:support@example.com"&gt;support&lt;/a&gt; by Friday.&lt;/p&gt;</pre>
+					</article>
+
+					<article class="sample-item">
+						<div class="sample-top">
+							<h3>Blocked HTML</h3>
+							<div class="sample-actions">
+								<button class="text-button copy-sample-button" type="button">Copy</button>
+								<button class="text-button sample-button" type="button">Use sample</button>
+							</div>
+						</div>
+						<pre class="sample-code">&lt;style&gt;body { color: red; }&lt;/style&gt;&lt;script&gt;alert("remove")&lt;/script&gt;&lt;p&gt;This text stays. &lt;a href="https://example.com/safe"&gt;Safe link&lt;/a&gt;&lt;/p&gt;</pre>
+					</article>
+
+					<article class="sample-item">
+						<div class="sample-top">
+							<h3>500 Character Limit</h3>
+							<div class="sample-actions">
+								<button class="text-button copy-sample-button" type="button">Copy</button>
+								<button class="text-button sample-button" type="button">Use sample</button>
+							</div>
+						</div>
+						<pre class="sample-code">This is a long test message designed to prove that the text sender demo limits outgoing SMS content to five hundred characters. It includes enough detail to push past the maximum length once pasted into the message field. The demo should stop accepting characters after the limit and the counter should never go above 500. Here is a link too: https://example.com/very/long/path/for/testing. Add another sentence about scheduling, reminders, confirmations, support instructions, and reply handling so the cap is definitely reached.</pre>
+					</article>
+				</div>
+			</section>
 		</section>
 
 		<aside class="result-panel" aria-live="polite">
@@ -59,6 +125,7 @@
 		</aside>
 	</main>
 
+	<script src="text-cleaner.js"></script>
 	<script src="site.js"></script>
 </body>
 </html>

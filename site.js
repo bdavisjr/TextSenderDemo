@@ -1,4 +1,4 @@
-const MAX_CHARS = 500;
+const { MAX_CHARS, cleanMessage } = TextCleaner;
 
 const form = document.querySelector("#textForm");
 const toNumber = document.querySelector("#toNumber");
@@ -9,75 +9,8 @@ const previewBubble = document.querySelector("#previewBubble");
 const sendResult = document.querySelector("#sendResult");
 const cleanButton = document.querySelector("#cleanButton");
 const cleanStatus = document.querySelector("#cleanStatus");
-
-function cleanMessage(value, isHtml = /<\/?[a-z][\s\S]*>/i.test(value)) {
-	const collapseWhitespace = (text) => text
-		.replace(/\r/g, "")
-		.replace(/[ \t]+\n/g, "\n")
-		.replace(/\n{3,}/g, "\n\n")
-		.replace(/[ \t]{2,}/g, " ")
-		.trim();
-
-	if (!isHtml) {
-		return collapseWhitespace(value).slice(0, MAX_CHARS);
-	}
-
-	const doc = new DOMParser().parseFromString(value, "text/html");
-	const blockTags = ["p", "div", "section", "article", "header", "footer", "li", "tr", "h1", "h2", "h3", "h4", "h5", "h6"];
-	doc.querySelectorAll("script, style, template, iframe, object, svg").forEach((node) => node.remove());
-
-	function walk(node) {
-		if (node.nodeType === Node.TEXT_NODE) {
-			return node.textContent || "";
-		}
-
-		if (node.nodeType !== Node.ELEMENT_NODE) {
-			return "";
-		}
-
-		const tag = node.tagName.toLowerCase();
-
-		if (tag === "br") {
-			return "\n";
-		}
-
-		const children = Array.from(node.childNodes).map(walk).join("");
-
-		if (tag === "a") {
-			const rawHref = node.getAttribute("href") || "";
-			let href = rawHref;
-
-			if (rawHref && !rawHref.startsWith("#") && !rawHref.startsWith("mailto:") && !rawHref.startsWith("tel:")) {
-				try {
-					href = new URL(rawHref, window.location.href).href;
-				} catch {
-					href = rawHref;
-				}
-			}
-
-			const label = collapseWhitespace(children);
-
-			if (!href) {
-				return label;
-			}
-
-			if (!label || label === href) {
-				return href;
-			}
-
-			return `${label} ${href}`;
-		}
-
-		if (blockTags.includes(tag)) {
-			const prefix = tag === "li" ? "- " : "";
-			return `\n${prefix}${children}\n`;
-		}
-
-		return children;
-	}
-
-	return collapseWhitespace(walk(doc.body)).slice(0, MAX_CHARS);
-}
+const sampleButtons = document.querySelectorAll(".sample-button");
+const copySampleButtons = document.querySelectorAll(".copy-sample-button");
 
 function updateUi() {
 	const length = messageInput.value.length;
@@ -96,6 +29,8 @@ function updateUi() {
 				const trailing = url.slice(cleanUrl.length);
 				return `<a href="${cleanUrl}" target="_blank" rel="noreferrer">${cleanUrl}</a>${trailing}`;
 			})
+			.replace(/\b[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}\b/gi, (email) => `<a href="mailto:${email}">${email}</a>`)
+			.replace(/(^|[\s(])(\+?\d[\d\s().-]{7,}\d)\b/g, (match, prefix, phone) => `${prefix}<a href="tel:${phone.replace(/[^\d+]/g, "")}">${phone}</a>`)
 			.replace(/\n/g, "<br>")
 		: "Your cleaned text will appear here.";
 }
@@ -144,6 +79,29 @@ cleanButton.addEventListener("click", () => {
 	messageInput.value = cleanMessage(current);
 	cleanStatus.textContent = messageInput.value.length === current.length ? "Message already looks clean." : "HTML stripped and links preserved.";
 	updateUi();
+});
+
+sampleButtons.forEach((button) => {
+	button.addEventListener("click", () => {
+		const sample = button.closest(".sample-item").querySelector(".sample-code").textContent;
+		messageInput.value = sample.slice(0, MAX_CHARS);
+		cleanStatus.textContent = "Sample loaded. Clean it or send to run the mock flow.";
+		messageInput.focus();
+		updateUi();
+	});
+});
+
+copySampleButtons.forEach((button) => {
+	button.addEventListener("click", async () => {
+		const sample = button.closest(".sample-item").querySelector(".sample-code").textContent;
+
+		try {
+			await navigator.clipboard.writeText(sample);
+			cleanStatus.textContent = "Sample copied to clipboard.";
+		} catch {
+			cleanStatus.textContent = "Clipboard copy was blocked. Select the sample text to copy it manually.";
+		}
+	});
 });
 
 form.addEventListener("submit", async (event) => {

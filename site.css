@@ -54,13 +54,17 @@
 		outline: none;
 	}
 
-	textarea {
+	textarea,
+	.sample-code {
 		width: 100%;
-		min-height: 12rem;
-		resize: vertical;
 		padding: 1rem;
 		border-radius: 0.375rem;
 		line-height: 1.5;
+	}
+
+	textarea {
+		min-height: 12rem;
+		resize: vertical;
 	}
 
 	pre {
@@ -134,6 +138,63 @@
 	.sender {
 		display: grid;
 		gap: 1.25rem;
+	}
+
+	.samples {
+		margin-top: 2rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--line);
+	}
+
+	.samples-header {
+		margin-bottom: 1rem;
+	}
+
+	.samples h2 {
+		margin: 0;
+		font-size: clamp(1.25rem, 3vw, 1.8rem);
+		letter-spacing: 0;
+	}
+
+	.sample-list {
+		display: grid;
+		gap: 0.85rem;
+	}
+
+	.sample-item {
+		display: grid;
+		gap: 0.55rem;
+		padding: 0.85rem 0;
+		border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent);
+	}
+
+	.sample-top {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+	}
+
+	.sample-top h3 {
+		margin: 0;
+		font-size: 0.98rem;
+		letter-spacing: 0;
+	}
+
+	.sample-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.8rem;
+	}
+
+	.sample-code {
+		overflow: auto;
+		max-height: 8rem;
+		border: 1px solid var(--line);
+		background: var(--surface-strong);
+		color: #26332e;
+		font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+		font-size: 0.85rem;
 	}
 
 	.field-row,
@@ -295,7 +356,15 @@
 	}
 
 	.text-button,
+	.sample-button,
+	.copy-sample-button,
 	.primary-button {
 		width: 100%;
+	}
+
+	.sample-top,
+	.sample-actions {
+		align-items: stretch;
+		flex-direction: column;
 	}
 }
