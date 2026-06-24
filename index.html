@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Twilio Text Demo</title>
+	<link rel="stylesheet" href="site.css">
+</head>
+<body>
+	<main class="app-shell">
+		<section class="workspace" aria-labelledby="page-title">
+			<div class="intro">
+				<p class="eyebrow">Twilio text demo</p>
+				<h1 id="page-title">Compose an SMS-safe message</h1>
+				<p class="lede">Paste formatted HTML, keep usable links, and send a mocked text capped at 500 characters.</p>
+			</div>
+
+			<form class="sender" id="textForm">
+				<div class="field-row">
+					<label for="toNumber">To</label>
+					<input id="toNumber" name="toNumber" type="tel" inputmode="tel" autocomplete="tel" placeholder="+1 555 010 1234" required>
+				</div>
+
+				<div class="field-stack">
+					<div class="label-line">
+						<label for="messageInput">Message</label>
+						<span id="counter" class="counter">0 / 500</span>
+					</div>
+					<textarea id="messageInput" name="message" maxlength="500" placeholder="Paste HTML or write a text message..." required></textarea>
+					<div class="status-line">
+						<span id="cleanStatus">Ready to clean pasted HTML.</span>
+						<button class="text-button" id="cleanButton" type="button">Clean message</button>
+					</div>
+				</div>
+
+				<div class="preview-wrap">
+					<div class="phone" aria-label="SMS preview">
+						<div class="phone-top">
+							<span>SMS Preview</span>
+							<span id="previewCount">0 chars</span>
+						</div>
+						<div class="bubble" id="previewBubble">Your cleaned text will appear here.</div>
+					</div>
+
+					<div class="send-panel">
+						<div>
+							<p class="panel-label">Mock send function</p>
+							<p class="panel-copy">The demo returns the payload that would be sent through Twilio.</p>
+						</div>
+						<button class="primary-button" type="submit">Send text</button>
+					</div>
+				</div>
+			</form>
+		</section>
+
+		<aside class="result-panel" aria-live="polite">
+			<p class="panel-label">Send result</p>
+			<pre id="sendResult">No message sent yet.</pre>
+		</aside>
+	</main>
+
+	<script src="site.js"></script>
+</body>
+</html>
